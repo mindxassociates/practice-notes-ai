@@ -1,8 +1,8 @@
 {
   "name": "murmur-tauri",
-  "version": "1.19.0",
+  "version": "1.20.0",
   "private": true,
-  "description": "Auris - Tauri 2 + Web UI + SQLCipher + local Whisper/LLM engines",
+  "description": "Practice Notes AI - Tauri 2 + Web UI + SQLCipher + local Whisper/LLM engines",
   "scripts": {
     "tauri": "tauri",
     "dev": "tauri dev",

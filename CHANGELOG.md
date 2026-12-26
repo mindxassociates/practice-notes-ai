@@ -1,4 +1,9 @@
-# Changelog — Auris
+# Changelog — Practice Notes AI
+
+## V1.20.0 — 2026-12-26 (a new name: Practice Notes AI)
+
+- **Auris is now called Practice Notes AI.** Same app, same everything else: your database, accounts, settings, downloaded models, and backups carry over exactly as they were — only the name on the door is new. Existing installs upgrade in place; the internal identifiers are deliberately unchanged, so your data is right where you left it. In the Chinese interface the app is 执业笔记 AI. Build outputs follow the new name (Practice-Notes-AI-…-Windows-Setup.exe, Practice-Notes-AI-…-Windows-Portable.zip, Practice-Notes-AI-…-macOS.dmg, Practice-Notes-AI-Android.apk).
+- **A look that matches the Practice Notes family**: a dark sidebar with the search box at its top (the same search as before, just moved up), a teal top bar in the family color #4A778B, larger text, and calmer cards and controls — white cards with a thin light border, taller buttons and fields, and cleaner dialogs with the cancel action as a quiet text link. Nothing about how the app works has changed.
 
 ## V1.19.0 — 2026-11-13 (buttons that answer, speakers by default)
 

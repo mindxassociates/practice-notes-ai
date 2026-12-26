@@ -1,4 +1,4 @@
-/* Frontend smoke test for Auris (Tauri Web UI).
+/* Frontend smoke test for Practice Notes AI (Tauri Web UI).
  * Runs web/index.html in jsdom with an in-memory fake of the Tauri bridge
  * (db_get_state / db_set_state behave like the SQLCipher workspace snapshot).
  * Uses ONLY fictional test data. Run: NODE_PATH=/tmp/oan-smoke/node_modules node scripts/smoke-test.cjs
@@ -453,30 +453,47 @@ const check = (name, cond) => { results.push([name, !!cond]); if (!cond) console
   const rustSrc = fs.readFileSync(path.join(__dirname, '..', 'src-tauri', 'src', 'lib.rs'), 'utf8');
   check('rust: transcribe_start accepts an optional prompt parameter', /fn transcribe_start\([^)]*prompt: Option<String>/.test(rustSrc));
   check('rust: whisper-cli invocation passes --prompt when a vocabulary is present', rustSrc.includes('arg("--prompt")'));
-  check('design tokens: warm cream background variable', html.includes('--bg:#f6f3ec'));
+  check('design tokens: aligned light-gray page background variable', html.includes('--bg:#f5f6f7'));
   check('design tokens: portal teal accent variable', html.includes('--accent:#4a778b'));
   check('design tokens: teal dark + deep variables', html.includes('--accent-dark:#355564') && html.includes('--accent-deep:#132228'));
-  check('design tokens: serif display stack variable', html.includes('--font-display:Georgia'));
+  check('design tokens: sans display stack variable (desktop-aligned)', html.includes('--font-display:system-ui') && !html.includes('Georgia'));
   check('rust: deprecated whisper main binary is not a candidate', !rustSrc.includes('"main.exe"') && !rustSrc.includes('"main"'));
   check('rust: whisper-cli.exe is the Windows whisper candidate', rustSrc.includes('&["whisper-cli.exe"]'));
   check('rust: engine search honors strict candidate priority', rustSrc.includes('for name in names'));
-  check('version V1.19.0 in UI', html.includes('Desktop V1.19.0'));
+  check('version V1.20.0 in UI', html.includes('Desktop V1.20.0'));
 
-  // ================= V1.17.0: renamed Murmur -> Auris (display name only) =================
+  // ============ V1.20.0: renamed Auris -> Practice Notes AI (display name only) ============
   const confJson = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src-tauri', 'tauri.conf.json'), 'utf8'));
   const cargoToml = fs.readFileSync(path.join(__dirname, '..', 'src-tauri', 'Cargo.toml'), 'utf8');
   const cargoLock = fs.readFileSync(path.join(__dirname, '..', 'src-tauri', 'Cargo.lock'), 'utf8');
   const changelogMd = fs.readFileSync(path.join(__dirname, '..', 'CHANGELOG.md'), 'utf8');
-  check('V1.17 product name + window title are Auris', confJson.productName === 'Auris' && confJson.app.windows[0].title === 'Auris');
-  check('V1.17 bundle identifier unchanged (data continuity)', confJson.identifier === 'us.mindx.murmur');
-  check('V1.19 config version is 1.19.0', confJson.version === '1.19.0');
-  check('V1.17 cargo package + lib names unchanged', /^name = "murmur"$/m.test(cargoToml) && cargoToml.includes('name = "murmur_lib"') && cargoLock.includes('name = "murmur"'));
-  check('V1.17 db filename + portable env + verifier domain unchanged', rustSrc.includes('murmur.db') && rustSrc.includes('MURMUR_PORTABLE') && rustSrc.includes('murmur-access-v1'));
-  check('V1.17 no user-visible Murmur left in the UI file', !html.includes('Murmur'));
-  check('V1.17 internal __murmurOs hook kept', html.includes('__murmurOs'));
-  check('V1.17 rendered brand is Auris', w.document.title === 'Auris' && w.document.querySelector('header h1').textContent === 'Auris');
-  check('V1.17 nav version shows Auris + Desktop V1.19.0', w.document.querySelector('.nav-version').textContent.includes('Auris') && w.document.querySelector('.nav-version').textContent.includes('Desktop V1.19.0'));
-  check('V1.17 changelog carries the rename entry', changelogMd.includes('now called Auris'));
+  check('V1.20 product name + window title are Practice Notes AI', confJson.productName === 'Practice Notes AI' && confJson.app.windows[0].title === 'Practice Notes AI');
+  check('V1.20 bundle identifier unchanged (data continuity)', confJson.identifier === 'us.mindx.murmur');
+  check('V1.20 config version is 1.20.0', confJson.version === '1.20.0');
+  check('V1.20 cargo package + lib names unchanged', /^name = "murmur"$/m.test(cargoToml) && cargoToml.includes('name = "murmur_lib"') && cargoLock.includes('name = "murmur"'));
+  check('V1.20 db filename + portable env + verifier domain unchanged', rustSrc.includes('murmur.db') && rustSrc.includes('MURMUR_PORTABLE') && rustSrc.includes('murmur-access-v1'));
+  check('V1.20 no user-visible Murmur left in the UI file', !html.includes('Murmur'));
+  check('V1.20 no Auris left in the UI file', !html.includes('Auris'));
+  check('V1.20 internal __murmurOs hook kept', html.includes('__murmurOs'));
+  check('V1.20 rendered brand is Practice Notes AI', w.document.title === 'Practice Notes AI' && w.document.querySelector('header h1').textContent === 'Practice Notes AI');
+  check('V1.20 nav version shows Practice Notes AI + Desktop V1.20.0', w.document.querySelector('.nav-version').textContent.includes('Practice Notes AI') && w.document.querySelector('.nav-version').textContent.includes('Desktop V1.20.0'));
+  check('V1.20 changelog carries the rename entry', changelogMd.includes('now called Practice Notes AI'));
+  check('V1.20 Chinese brand is 执业笔记 AI', html.includes('执业笔记 AI'));
+
+  // ================= V1.20.0: UI aligned with the Practice Notes desktop family =================
+  check('V1.20 UI dark sidebar token', html.includes('--sidebar:#21333c'));
+  check('V1.20 UI sidebar text + active-fill tokens', html.includes('--sidebar-ink:#e8eef1') && html.includes('--sidebar-active:#38525f'));
+  check('V1.20 UI top bar uses the brand teal', html.includes('header{height:56px;background:var(--accent)'));
+  check('V1.20 UI selected nav is an inset light bar on the dark sidebar', html.includes('nav button.active{background:var(--sidebar-active)') && html.includes('nav button.active::before'));
+  check('V1.20 UI card border + radius tokens', html.includes('--line:#e5e7eb') && html.includes('--radius:10px'));
+  check('V1.20 UI cards carry almost no shadow', html.includes('--shadow:none'));
+  check('V1.20 UI body text is 15.5px', html.includes('font-size:15.5px;line-height:1.5'));
+  check('V1.20 UI page titles are 24px semibold', html.includes('h2{font-family:var(--font-display);font-size:24px;font-weight:600'));
+  check('V1.20 UI buttons are 46px tall, radius 6', html.includes('border-radius:6px;padding:12px 20px;min-height:46px'));
+  check('V1.20 UI inputs are 46px tall', html.includes("input:not([type='checkbox']):not([type='radio']),select{min-height:46px}"));
+  check('V1.20 UI dialogs use radius 14', html.includes('dialog{border:1px solid var(--line);border-radius:14px'));
+  check('V1.20 UI global search lives at the top of the sidebar', !!w.document.querySelector('nav #globalSearch') && !w.document.querySelector('#home #globalSearch'));
+  check('V1.20 UI client dialog cancel is a text link', html.includes('.dialog-cancel{') && !!w.document.querySelector('#clientDialog .dialog-cancel'));
 
   // V1.8.0: client default format preselects in the Studio
   w.openClient(clientId);
